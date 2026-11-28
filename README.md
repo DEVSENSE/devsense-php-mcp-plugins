@@ -59,6 +59,34 @@ grok mcp doctor devsense-php
 
 In Grok Build, open `/mcps` and ensure the server is enabled and trusted.
 
+## Claude Code
+
+The repository root is a Claude Code plugin and marketplace (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`). It uses the shared `.mcp.json` and `skills/`.
+
+Requirements: Claude Code, Node.js and npm on `PATH`, network access on first launch. `--root .` resolves to the directory Claude Code was started in, so start it from the PHP project.
+
+```
+/plugin marketplace add DEVSENSE/devsense-php-mcp-plugins
+/plugin install devsense-php@devsense
+```
+
+Or from a shell: `claude plugin marketplace add DEVSENSE/devsense-php-mcp-plugins` and `claude plugin install devsense-php@devsense`.
+
+MCP server only, without the plugin:
+
+```bash
+claude mcp add devsense-php -- npx -y devsense-php-mcp --transport stdio --root .
+```
+
+Local development:
+
+```bash
+claude --plugin-dir /path/to/devsense-php-mcp-plugins
+claude plugin validate .
+```
+
+Run `/mcp` to check that the `devsense-php` server is connected, and `/reload-plugins` after edits.
+
 ## Authentication roadmap (all platforms)
 
 No sign-in is required by this plugin today unless the installed MCP package itself implements it.
