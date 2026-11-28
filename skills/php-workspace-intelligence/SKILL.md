@@ -10,8 +10,8 @@ Use the `devsense-php` MCP server whenever a task depends on understanding the u
 ## First-use checks
 
 1. Confirm that the MCP server is available and inspect its currently exposed tools. Tool names are prefixed by the host with the MCP server name, and the exact form differs per client (for example `mcp__plugin_devsense-php_devsense-php__php_search_symbol` in Claude Code). Use the names the client actually lists.
-2. **Verify the workspace root.** The MCP server's `--root` argument must point to the root directory of the PHP workspace the agent is expected to analyze.
-3. Do not assume that `--root .` automatically identifies the correct workspace. It resolves relative to the MCP process working directory, which might differ from the agent's working directory.
+2. **Verify the workspace root.** The MCP server indexes its `--root` directory, or its working directory when `--root` is not given. That must be the root of the PHP workspace the agent is expected to analyze.
+3. Do not assume the default root is the correct workspace. It is the MCP process working directory, which might differ from the agent's working directory. Older server versions index nothing for a relative `--root`; an empty result for a symbol that clearly exists suggests a wrong root.
 4. If the configured root is incorrect or ambiguous, ask the user to correct the MCP configuration before relying on workspace results.
 5. Discover the actual tools and their schemas exposed by the installed package version. Do not assume a tool exists if it is not listed.
 
