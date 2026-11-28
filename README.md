@@ -6,8 +6,9 @@ PHP workspace intelligence for AI coding agents, powered by DEVSENSE PHP Tools t
 |---|---|---|
 | Grok Build | `plugin.json` | [Grok Build](#grok-build) |
 | Claude Code | `.claude-plugin/` | [Claude Code](#claude-code) |
+| OpenAI Codex | `plugin.json` + `.agents/plugins/marketplace.json` | [OpenAI Codex](#openai-codex) |
 
-More platforms (Codex, Cursor, others) will add their own manifest next to these.
+More platforms (Cursor, others) will add their own manifest next to these.
 
 ## Grok Build
 
@@ -86,6 +87,32 @@ claude plugin validate .
 ```
 
 Run `/mcp` to check that the `devsense-php` server is connected, and `/reload-plugins` after edits.
+
+## OpenAI Codex
+
+Codex uses the same repository root. The root `plugin.json` is the portable (Agent Plugins) manifest, and its `extensions.com.openai` block carries the Codex presentation data (name, icon, default prompts). The shared `.mcp.json` and `skills/` are loaded as they are. `.agents/plugins/marketplace.json` is the Codex repo marketplace (plugin source `./`).
+
+Requirements: Codex CLI or the Codex app, Node.js and npm on `PATH`, network access on first launch. The server starts in the directory Codex was started in (verified with Codex CLI 0.172), so `--root .` is the PHP project. Start Codex from the project.
+
+```bash
+codex plugin marketplace add DEVSENSE/devsense-php-mcp-plugins
+codex plugin add devsense-php@devsense
+```
+
+Check with `codex plugin list` and, from the PHP project, `codex mcp list`.
+
+MCP server only, without the plugin, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.devsense-php]
+command = "npx"
+args = ["-y", "devsense-php-mcp", "--transport", "stdio", "--root", "."]
+```
+
+Notes:
+
+- Do not add a portable `mcp.json` at the root. In the portable format a stdio server starts in the plugin root, so `--root .` would index the plugin cache instead of the project.
+- Per-plugin server policy goes in `config.toml`, for example `[plugins."devsense-php".mcp_servers.devsense-php]` with `enabled` and `default_tools_approval_mode`.
 
 ## Authentication roadmap (all platforms)
 

@@ -1,6 +1,6 @@
 # Publishing DEVSENSE PHP Tools plugins
 
-This repository holds the plugins for several platforms. Sections A to D below cover **Grok Build**; the Claude Code section is at the end. Publishing to any marketplace or registry needs explicit approval from Jakub first.
+This repository holds the plugins for several platforms. Sections A to D below cover **Grok Build**; the Claude Code and OpenAI Codex sections are at the end. Publishing to any marketplace or registry needs explicit approval from Jakub first.
 
 This repository is not itself the xAI marketplace index.
 
@@ -94,5 +94,20 @@ Before announcing:
 
 1. Run `claude plugin validate .` on the release commit.
 2. Test the install in a clean Claude Code profile against a PHP project and check `/mcp`.
-3. Provide a square icon of 512 to 2048 px (the current one is 256 px; the validator warns).
+3. The icon is a 1024 px square PNG (`assets/phptools-icon.png`), as the validator requires.
 4. Submission to Anthropic's official directory, if desired, is a separate step and is draft-only until Jakub approves.
+
+## OpenAI Codex
+
+The repository root is a portable plugin (`plugin.json`, with OpenAI settings under `extensions.com.openai`) and a Codex repo marketplace (`.agents/plugins/marketplace.json`, plugin source `./`). Codex also reads `.claude-plugin/marketplace.json`, so both marketplace files must keep the same plugin name and source. Users install straight from this repository:
+
+```
+codex plugin marketplace add DEVSENSE/devsense-php-mcp-plugins
+codex plugin add devsense-php@devsense
+```
+
+Before announcing:
+
+1. Install from the release commit in a clean `CODEX_HOME` and run `codex mcp list` from a PHP project.
+2. Run one real Codex session against a PHP project to confirm the skill is picked up and the tools work (not yet done).
+3. The public ChatGPT/Codex directory is a separate step through OpenAI's plugin submission portal. Local stdio plugins are treated as desktop-only submissions, and the portal otherwise expects a remote HTTPS MCP endpoint. Draft-only until Jakub approves.
