@@ -9,7 +9,7 @@ Use the `devsense-php` MCP server whenever a task depends on understanding the u
 
 ## First-use checks
 
-1. Confirm that the MCP server is available and inspect its currently exposed tools. Tool names are typically prefixed with `php__` or the configured MCP server name.
+1. Confirm that the MCP server is available and inspect its currently exposed tools. Tool names are prefixed by the host with the MCP server name, and the exact form differs per client (for example `mcp__plugin_devsense-php_devsense-php__php_search_symbol` in Claude Code). Use the names the client actually lists.
 2. **Verify the workspace root.** The MCP server's `--root` argument must point to the root directory of the PHP workspace the agent is expected to analyze.
 3. Do not assume that `--root .` automatically identifies the correct workspace. It resolves relative to the MCP process working directory, which might differ from the agent's working directory.
 4. If the configured root is incorrect or ambiguous, ask the user to correct the MCP configuration before relying on workspace results.
@@ -103,7 +103,7 @@ The plugin itself does not collect DEVSENSE credentials or implement authenticat
 4. Do not invent a login command or claim that sign-in succeeded.
 5. Retry the requested operation only after the user has completed the sign-in flow.
 
-Authentication and entitlement enforcement belong to the local `devsense-php-mcp` process, not to Grok or this skill.
+Authentication and entitlement enforcement belong to the local `devsense-php-mcp` process, not to the host agent or this skill.
 
 ## Safety and accuracy
 
