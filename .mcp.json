@@ -6,7 +6,9 @@
         "-y",
         "devsense-php-mcp",
         "--transport",
-        "stdio"
+        "stdio",
+        "--root",
+        "."
       ]
     }
   }
