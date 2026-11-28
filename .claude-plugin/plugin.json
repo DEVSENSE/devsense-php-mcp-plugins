@@ -1,0 +1,13 @@
+{
+  "name": "devsense-php",
+  "version": "1.0.0",
+  "description": "PHP workspace intelligence for Claude Code, powered by DEVSENSE PHP Tools.",
+  "author": {
+    "name": "DEVSENSE",
+    "url": "https://www.devsense.com/"
+  },
+  "homepage": "https://www.devsense.com/",
+  "repository": "https://github.com/DEVSENSE/devsense-php-mcp-plugins",
+  "license": "MIT",
+  "keywords": ["php", "php-tools", "mcp", "language-server", "intellisense", "refactoring"]
+}
