@@ -1,8 +1,19 @@
-# DEVSENSE PHP Tools for Grok Build
+# DEVSENSE PHP Tools plugins
+
+PHP workspace intelligence for AI coding agents, powered by DEVSENSE PHP Tools through the [`devsense-php-mcp`](https://www.npmjs.com/package/devsense-php-mcp) npm package. One repository, one set of shared files (`.mcp.json`, `skills/`, `assets/`, `LICENSE`), and one small manifest per platform:
+
+| Platform | Manifest | Section |
+|---|---|---|
+| Grok Build | `plugin.json` | [Grok Build](#grok-build) |
+| Claude Code | `.claude-plugin/` | [Claude Code](#claude-code) |
+
+More platforms (Codex, Cursor, others) will add their own manifest next to these.
+
+## Grok Build
 
 PHP workspace intelligence for [Grok Build](https://x.ai/build), powered by the [`devsense-php-mcp`](https://www.npmjs.com/package/devsense-php-mcp) npm package.
 
-## Architecture
+### Architecture
 
 This is a **local MCP integration**. Grok Build launches `devsense-php-mcp` as a child process over stdio. The MCP server and PHP language server run on the developer's machine and access the local workspace.
 
@@ -10,14 +21,14 @@ The plugin intentionally contains no DEVSENSE credentials, OAuth client secrets,
 
 A future sign-in should authorize the local MCP process with `devsense.com`; it should not move PHP analysis or source code to a DEVSENSE-hosted server.
 
-## Requirements
+### Requirements
 
 - Grok Build with plugin and MCP support.
 - Node.js and npm available on `PATH`.
 - A PHP project opened as the Grok Build working directory.
 - Network access on first launch so `npx` can download `devsense-php-mcp` (unless already cached).
 
-## Install
+### Install
 
 The bundled `.mcp.json` launches:
 
@@ -30,7 +41,7 @@ Start Grok Build from the PHP project directory so `--root .` resolves to the in
 For local development:
 
 ```bash
-grok --plugin-dir /path/to/devsense-php-grok-plugin
+grok --plugin-dir /path/to/devsense-php-mcp-plugins
 ```
 
 Alternatively, configure the MCP server directly:
@@ -48,7 +59,7 @@ grok mcp doctor devsense-php
 
 In Grok Build, open `/mcps` and ensure the server is enabled and trusted.
 
-## Authentication roadmap
+## Authentication roadmap (all platforms)
 
 No sign-in is required by this plugin today unless the installed MCP package itself implements it.
 
