@@ -114,6 +114,27 @@ Notes:
 - Do not add a portable `mcp.json` at the root. In the portable format a stdio server starts in the plugin root, so `--root .` would index the plugin cache instead of the project.
 - Per-plugin server policy goes in `config.toml`, for example `[plugins."devsense-php".mcp_servers.devsense-php]` with `enabled` and `default_tools_approval_mode`.
 
+## Rakazo
+
+Rakazo plugins can only connect to remote HTTPS MCP servers, so `rakazo/` is a **skills-only plugin**
+(Rakazo explicitly supports these: `plugin.json` plus `skills/<name>/SKILL.md`, no `mcp.json`).
+The `devsense-php-rakazo` skill teaches a Rakazo bot to run the server on its own computer:
+
+```bash
+npx -y devsense-php-mcp --transport stdio --root <repo>
+```
+
+through the bundled stdio helper `rakazo/skills/devsense-php-rakazo/references/dphp.py`
+(Python standard library only). The bot needs a Rakazo computer with Node.js 18+, Python 3
+and the PHP repository cloned.
+
+Install: in Rakazo open **Integrations** -> **+** -> **From GitHub**, paste
+`https://github.com/DEVSENSE/devsense-php-mcp-plugins/tree/master/rakazo`, choose **Preview**, then **Add**.
+Rakazo does not run skill scripts itself; if the preview skips `dphp.py`, the skill tells the bot to
+download it from this repository.
+
+`references/tool-guide.md` is a copy of the shared skill's workflow sections; keep it in sync.
+
 ## Workspace root
 
 The server takes `-r, --root <path>` (absolute, or relative to the working directory; default: the working directory). There is no environment variable and no MCP `roots` handling. The plugins pass the root as follows:
