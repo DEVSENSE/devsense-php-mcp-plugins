@@ -62,9 +62,9 @@ In Grok Build, open `/mcps` and ensure the server is enabled and trusted.
 
 ## Claude Code
 
-The repository root is a Claude Code plugin and marketplace (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`). It uses the shared `.mcp.json` and `skills/`.
+The repository root is a Claude Code plugin and marketplace (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`). It uses the shared `skills/` and its own MCP config `.claude-plugin/mcp.json`, which passes `--root ${CLAUDE_PROJECT_DIR}` (Claude Code substitutes the absolute project root, so it works with every published server version).
 
-Requirements: Claude Code, Node.js and npm on `PATH`, network access on first launch. `--root .` resolves to the directory Claude Code was started in, so start it from the PHP project.
+Requirements: Claude Code, Node.js and npm on `PATH`, network access on first launch. The root is the project directory Claude Code was started in.
 
 ```
 /plugin marketplace add DEVSENSE/devsense-php-mcp-plugins
@@ -113,6 +113,17 @@ Notes:
 
 - Do not add a portable `mcp.json` at the root. In the portable format a stdio server starts in the plugin root, so `--root .` would index the plugin cache instead of the project.
 - Per-plugin server policy goes in `config.toml`, for example `[plugins."devsense-php".mcp_servers.devsense-php]` with `enabled` and `default_tools_approval_mode`.
+
+## Workspace root
+
+The server takes `-r, --root <path>` (absolute, or relative to the working directory; default: the working directory). There is no environment variable and no MCP `roots` handling. The plugins pass the root as follows:
+
+| Client | Root passed | Notes |
+| --- | --- | --- |
+| Claude Code | `--root ${CLAUDE_PROJECT_DIR}` (`.claude-plugin/mcp.json`) | Absolute; works with every server version. |
+| Codex, Grok Build | `--root .` (shared `.mcp.json`) | Relative to the directory the client was started in. |
+
+**Known issue:** `devsense-php-mcp` 1.0.19566 and earlier do not resolve a relative `--root`: the index stays empty and tools return nothing or "file not found". The fix is DEVSENSE/devsense-php-mcp#2. Until it is published, use an absolute `--root` with Codex and Grok Build (for example in a project-level MCP config). An empty result for a symbol that clearly exists usually means a wrong root.
 
 ## Authentication roadmap (all platforms)
 
