@@ -12,7 +12,6 @@
       "name": "devsense-php",
       "source": "./",
       "description": "PHP workspace intelligence for Claude Code, powered by DEVSENSE PHP Tools: symbol search, semantic usages, call hierarchy, diagnostics, Composer dependencies and PHP version.",
-      "version": "1.0.0",
       "category": "development",
       "keywords": ["php", "mcp", "language-server"]
     }
