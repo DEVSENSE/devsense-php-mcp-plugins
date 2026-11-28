@@ -34,10 +34,10 @@ A future sign-in should authorize the local MCP process with `devsense.com`; it 
 The bundled `.mcp.json` launches:
 
 ```bash
-npx -y devsense-php-mcp --transport stdio --root .
+npx -y devsense-php-mcp --transport stdio
 ```
 
-Start Grok Build from the PHP project directory so `--root .` resolves to the intended workspace. For a fixed project-specific setup, use an absolute path instead.
+There is no `--root` argument on purpose: the server indexes its working directory, which is the directory Grok Build was started in, so start it from the PHP project. For a fixed project-specific setup, add `--root /absolute/path`. Avoid relative `--root` values with devsense-php-mcp versions before the relative-root fix (PR DEVSENSE/devsense-php-mcp#2): they index nothing.
 
 For local development:
 
@@ -48,7 +48,7 @@ grok --plugin-dir /path/to/devsense-php-mcp-plugins
 Alternatively, configure the MCP server directly:
 
 ```bash
-grok mcp add devsense-php -- npx -y devsense-php-mcp --transport stdio --root .
+grok mcp add devsense-php -- npx -y devsense-php-mcp --transport stdio
 ```
 
 Check the connection:
@@ -64,7 +64,7 @@ In Grok Build, open `/mcps` and ensure the server is enabled and trusted.
 
 The repository root is a Claude Code plugin and marketplace (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`). It uses the shared `.mcp.json` and `skills/`.
 
-Requirements: Claude Code, Node.js and npm on `PATH`, network access on first launch. `--root .` resolves to the directory Claude Code was started in, so start it from the PHP project.
+Requirements: Claude Code, Node.js and npm on `PATH`, network access on first launch. The server indexes its working directory, which is the directory Claude Code was started in, so start it from the PHP project. The plugin deliberately passes no `--root`.
 
 ```
 /plugin marketplace add DEVSENSE/devsense-php-mcp-plugins
@@ -76,7 +76,7 @@ Or from a shell: `claude plugin marketplace add DEVSENSE/devsense-php-mcp-plugin
 MCP server only, without the plugin:
 
 ```bash
-claude mcp add devsense-php -- npx -y devsense-php-mcp --transport stdio --root .
+claude mcp add devsense-php -- npx -y devsense-php-mcp --transport stdio
 ```
 
 Local development:
@@ -92,7 +92,7 @@ Run `/mcp` to check that the `devsense-php` server is connected, and `/reload-pl
 
 Codex uses the same repository root. The root `plugin.json` is the portable (Agent Plugins) manifest, and its `extensions.com.openai` block carries the Codex presentation data (name, icon, default prompts). The shared `.mcp.json` and `skills/` are loaded as they are. `.agents/plugins/marketplace.json` is the Codex repo marketplace (plugin source `./`).
 
-Requirements: Codex CLI or the Codex app, Node.js and npm on `PATH`, network access on first launch. The server starts in the directory Codex was started in (verified with Codex CLI 0.172), so `--root .` is the PHP project. Start Codex from the project.
+Requirements: Codex CLI or the Codex app, Node.js and npm on `PATH`, network access on first launch. The server starts in the directory Codex was started in (verified with Codex CLI 0.172), so the default root (the working directory) is the PHP project. Start Codex from the project. The plugin deliberately passes no `--root`.
 
 ```bash
 codex plugin marketplace add DEVSENSE/devsense-php-mcp-plugins
@@ -106,12 +106,12 @@ MCP server only, without the plugin, in `~/.codex/config.toml`:
 ```toml
 [mcp_servers.devsense-php]
 command = "npx"
-args = ["-y", "devsense-php-mcp", "--transport", "stdio", "--root", "."]
+args = ["-y", "devsense-php-mcp", "--transport", "stdio"]
 ```
 
 Notes:
 
-- Do not add a portable `mcp.json` at the root. In the portable format a stdio server starts in the plugin root, so `--root .` would index the plugin cache instead of the project.
+- Do not add a portable `mcp.json` at the root. In the portable format a stdio server starts in the plugin root, so the default root would index the plugin cache instead of the project.
 - Per-plugin server policy goes in `config.toml`, for example `[plugins."devsense-php".mcp_servers.devsense-php]` with `enabled` and `default_tools_approval_mode`.
 
 ## Authentication roadmap (all platforms)
