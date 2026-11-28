@@ -1,6 +1,8 @@
-# Publishing DEVSENSE PHP Tools for Grok
+# Publishing DEVSENSE PHP Tools plugins
 
-This repository is a **Grok Build plugin source repository**. It is not itself the xAI marketplace index.
+This repository holds the plugins for several platforms. Sections A to D below cover **Grok Build**; the Claude Code section is at the end. Publishing to any marketplace or registry needs explicit approval from Jakub first.
+
+This repository is not itself the xAI marketplace index.
 
 ## Local execution model
 
@@ -12,7 +14,7 @@ A future CLI login could use a browser-based OAuth device authorization flow or 
 
 ## A. Prepare the plugin repository
 
-1. Create a public GitHub repository, for example `DEVSENSE/devsense-php-grok-plugin`.
+1. Create a public GitHub repository, for example `DEVSENSE/devsense-php-mcp-plugins`.
 2. Copy the contents of this directory to the repository root.
 3. Test the plugin from a clean Grok Build installation and a representative PHP project.
 4. Commit and push the tested version.
@@ -25,7 +27,7 @@ git init
 git add .
 git commit -m "Initial DEVSENSE PHP Tools plugin for Grok"
 git branch -M main
-git remote add origin git@github.com:DEVSENSE/devsense-php-grok-plugin.git
+git remote add origin git@github.com:DEVSENSE/devsense-php-mcp-plugins.git
 git push -u origin main
 git rev-parse HEAD
 ```
@@ -49,10 +51,10 @@ https://github.com/xai-org/plugin-marketplace
   "category": "development",
   "source": {
     "source": "url",
-    "url": "https://github.com/DEVSENSE/devsense-php-grok-plugin.git",
+    "url": "https://github.com/DEVSENSE/devsense-php-mcp-plugins.git",
     "sha": "REPLACE_WITH_FULL_40_CHARACTER_COMMIT_SHA"
   },
-  "homepage": "https://github.com/DEVSENSE/devsense-php-grok-plugin",
+  "homepage": "https://github.com/DEVSENSE/devsense-php-mcp-plugins",
   "keywords": ["php", "php tools", "php intellisense", "php language server", "php mcp", "devsense"],
   "domains": ["devsense.com", "npmjs.com"]
 }
@@ -77,3 +79,20 @@ That is a separate deployment option, not a requirement for this Grok Build plug
 
 xAI connector documentation:
 https://docs.x.ai/grok/connectors
+
+
+## Claude Code
+
+The repository root is both the Claude Code plugin and a Claude Code marketplace (`.claude-plugin/marketplace.json`, plugin source `./`). Users can install straight from this repository, with no central registry needed:
+
+```
+/plugin marketplace add DEVSENSE/devsense-php-mcp-plugins
+/plugin install devsense-php@devsense
+```
+
+Before announcing:
+
+1. Run `claude plugin validate .` on the release commit.
+2. Test the install in a clean Claude Code profile against a PHP project and check `/mcp`.
+3. Provide a square icon of 512 to 2048 px (the current one is 256 px; the validator warns).
+4. Submission to Anthropic's official directory, if desired, is a separate step and is draft-only until Jakub approves.
