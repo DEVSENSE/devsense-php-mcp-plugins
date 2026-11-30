@@ -93,6 +93,7 @@ The repository root is both the Claude Code plugin and a Claude Code marketplace
 Before announcing:
 
 1. Run `claude plugin validate .` on the release commit.
+1. **Pinned server version.** `.claude-plugin/mcp.json` pins `devsense-php-mcp@<version>`. After every devsense-php-mcp release, set it to the latest npm version (`npm view devsense-php-mcp version`), bump `version` in `.claude-plugin/plugin.json`, and open a PR. The `Claude pin` workflow (`scripts/check-claude-pin.mjs`) fails on PRs, on pushes to master and in a daily scheduled run while the pin is older than npm latest.
 2. Test the install in a clean Claude Code profile against a PHP project and check `/mcp`.
 3. The icon is a 1024 px square PNG (`assets/phptools-icon.png`), as the validator requires.
 4. Submission to Anthropic's official directory, if desired, is a separate step and is draft-only until Jakub approves.
