@@ -149,7 +149,8 @@ Tool availability can vary by package version; the plugin does not hard-code a d
 
 - The MCP server runs locally as a child process under the current operating-system user.
 - PHP workspace analysis remains local.
-- `npx` may download the npm package and its dependencies on first run.
+- `npx` may download the npm package and its dependencies on first run. The `devsense-php-ls` dependency pulls a platform-specific native language server binary as a separate npm package (for example `devsense-php-ls-linux-x64` or `devsense-php-ls-win32-x64`); it comes from the npm registry (`registry.npmjs.org`) like any other dependency.
+- The Claude Code plugin pins an exact server version in `.claude-plugin/mcp.json` (Anthropic's directory requires pinned launchers). Grok and Codex use the latest published version.
 - The plugin does not send PHP source code to a DEVSENSE-hosted service.
 - If future sign-in is implemented, account and entitlement requests may contact `devsense.com`; that is separate from source-code analysis.
 - Authentication tokens must be managed by the npm CLI, stored securely, and never placed in `.mcp.json`, project files, agent prompts, or logs.
