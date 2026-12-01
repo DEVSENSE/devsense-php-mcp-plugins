@@ -1,6 +1,6 @@
 {
   "name": "devsense-php",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "PHP workspace intelligence for Claude Code, powered by DEVSENSE PHP Tools.",
   "author": {
     "name": "DEVSENSE",
