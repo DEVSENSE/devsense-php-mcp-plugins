@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "devsense-php",
+  "version": "1.0.0",
+  "description": "Semantic PHP code intelligence for Rakazo bots: the bot runs the DEVSENSE PHP MCP server on its own computer to check edited files for errors, find symbols and usages, and analyze call hierarchies.",
+  "author": {
+    "name": "DEVSENSE",
+    "url": "https://www.devsense.com/"
+  },
+  "homepage": "https://www.devsense.com/",
+  "repository": "https://github.com/DEVSENSE/devsense-php-mcp-plugins",
+  "license": "MIT",
+  "keywords": [
+    "php",
+    "php-tools",
+    "language-server",
+    "diagnostics",
+    "refactoring",
+    "code-intelligence"
+  ]
+}
