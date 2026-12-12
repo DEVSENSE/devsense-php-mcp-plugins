@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "devsense-php-mcp@1.0.19595",
+        "devsense-php-mcp@1.0.19629",
         "--transport",
         "stdio",
         "--root",
