@@ -155,3 +155,11 @@ Tool availability can vary by package version; the plugin does not hard-code a d
 - If future sign-in is implemented, account and entitlement requests may contact `devsense.com`; that is separate from source-code analysis.
 - Authentication tokens must be managed by the npm CLI, stored securely, and never placed in `.mcp.json`, project files, agent prompts, or logs.
 - Review the npm package and its dependencies before trusting or installing it.
+
+## Rakazo
+
+A skills-only plugin for [Rakazo](https://rakazo.com) lives in [`rakazo/`](rakazo/README.md).
+Rakazo plugins cannot run MCP servers, so its `devsense-php` skill teaches the bot to run
+`devsense-php-mcp` on its own computer and call it over HTTP with `curl`. Install it from
+`https://github.com/DEVSENSE/devsense-php-mcp-plugins/tree/master/rakazo`. It uses the
+DEVSENSE PHP Language Server ([devsense-php-ls README](https://www.npmjs.com/package/devsense-php-ls)).
